@@ -10,11 +10,8 @@ import config  # noqa: E402
 import site_login  # noqa: E402
 import store  # noqa: E402
 
-SITE = f"http://{config.HOST}:{config.PORT}/api"
-
-
 def call(list_name, action="", body=None):
-    request = urllib.request.Request(f"{SITE}/{list_name}{'/' + action if action else ''}", data=None if body is None else json.dumps(body).encode(),
+    request = urllib.request.Request(f"{config.MCP_SITE_API}/{list_name}{'/' + action if action else ''}", data=None if body is None else json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json", "Authorization": site_login.basic_auth()})
     try:
         with urllib.request.urlopen(request, timeout=config.MCP_CALL_TIMEOUT) as response:

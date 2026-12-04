@@ -7,6 +7,7 @@ HOST = "127.0.0.1"  # only this computer can reach the site
 PORT = 4321
 MCP_NAME = "internships"
 MCP_PORT = 4331
+MCP_SITE_API = "http://127.0.0.1:4321/api"
 MCP_CALL_TIMEOUT = 30
 MATCH_LIMIT = 20
 DB_NAME = "internships"  # one collection per list
