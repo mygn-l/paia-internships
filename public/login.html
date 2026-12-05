@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Internship lists</title>
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f1ec; color: #16171a; font: 16px/1.4 system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { body { background: #111214; color: #f2f2f3; } input { background: #1c1d21 !important; color: #f2f2f3; border-color: #2c2e33 !important; } }
+form { display: grid; gap: 10px; width: min(320px, 88vw); }
+h1 { margin: 0 0 6px; font-size: 1.4rem; }
+input { font: inherit; padding: 12px; border-radius: 10px; border: 1px solid #d9d6cf; background: #fff; }
+button { font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 10px; background: #e4572e; color: #fff; cursor: pointer; }
+p { margin: 0; color: #c0392b; font-size: .9rem; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>Internship lists</h1>
+  <input name="name" placeholder="Name" autocomplete="username" required>
+  <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <p id="wrong" hidden>Wrong name or password.</p>
+  <button>Sign in</button>
+</form>
+<script>
+document.getElementById("wrong").hidden = !new URLSearchParams(location.search).has("wrong");
+</script>
+</body>
+</html>
