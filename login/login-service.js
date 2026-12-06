@@ -41,8 +41,10 @@ service.session_ok = function (cookie_header) {
 };
 
 service.basic_ok = function (authorization_header) {
-  const expected = "Basic " + Buffer.from(`${process.env.NAME}:${process.env.PASSWORD}`).toString("base64");
-  return same(authorization_header || "", expected);
+  const encoded = /^basic\s+(\S+)$/i.exec(authorization_header || "")?.[1];
+  const decoded = encoded ? Buffer.from(encoded, "base64").toString() : "";
+  const colon = decoded.indexOf(":");
+  return colon >= 0 && service.credentials_ok(decoded.slice(0, colon), decoded.slice(colon + 1));
 };
 
 export default service;

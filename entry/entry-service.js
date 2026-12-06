@@ -68,7 +68,7 @@ service.check_details = function (list, details) {
   const allowed = list === "jobs" ? JOB_FIELDS : FIELDS;
   const checked = {};
   for (const [field, value] of Object.entries(details)) {
-    if (!allowed[field]) {
+    if (!Object.hasOwn(allowed, field)) {
       throw new HttpError(400, `${list} have no field '${field}'`);
     }
     const [ok, what] = allowed[field];
@@ -146,6 +146,14 @@ service.set_details = async function (list, name, details) {
     ? (await model.updateOne(filter, changes, { runValidators: true })).matchedCount
     : await model.countDocuments(filter);
   if (found === 0) {
+    throw new HttpError(404, `'${name}' is not in ${list}`);
+  }
+};
+
+service.add_application = async function (list, name) {
+  const model = model_of(list);
+  service.check_details(list, { applied: 1 });
+  if ((await model.updateOne({ key: service.normalize(name) }, { $inc: { applied: 1 } })).matchedCount === 0) {
     throw new HttpError(404, `'${name}' is not in ${list}`);
   }
 };

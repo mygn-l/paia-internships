@@ -69,7 +69,7 @@ export default function register(server) {
     inputSchema: { list: list, name: name },
   }, async function (args) {
     const entry = await entry_service.one(args.list, args.name);
-    await entry_service.set_details(args.list, entry.name, { applied: (entry.applied || 0) + 1 });
+    await entry_service.add_application(args.list, entry.name);
     return answer(await entry_service.one(args.list, entry.name));
   });
 
